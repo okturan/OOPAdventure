@@ -1,75 +1,37 @@
 # Simple Adventure Game
 
-This project is a simple text-based adventure game created for a coding assignment. The goal of the game is to explore different locations, fight enemies, collect items, and ultimately win by clearing all combat areas.
+> **Status:** completed object-oriented Java learning project. This is a console RPG exercise, not a maintained game or distributable package.
 
-## How to Run
+Choose a character, explore safe and combat locations, buy equipment, collect location rewards, and clear every combat area to win. The repository's useful proof is its class decomposition: game flow, player interaction, locations, enemies, equipment, and rewards are modeled separately instead of placed in one procedural file.
 
-Compile the code:
+## What it demonstrates
+
+- Character and enemy hierarchies with specialized stats.
+- Factory-based creation of characters and items.
+- Safe-location and combat-location abstractions.
+- Inventory, weapons, armor, drops, shopping, and healing.
+- A central game loop with explicit win and defeat conditions.
+
+## Run it
+
+Requires a JDK:
 
 ```bash
-javac -d ../out/OOPAdventure Main.java
+mkdir -p out
+find . -name '*.java' -print0 | xargs -0 javac -d out
+java -cp out Main
 ```
 
-Run the game:
+## Structure
 
-```bash
-java -cp ../out/OOPAdventure/ Main
+```text
+characters/  playable archetypes and character factory
+enemies/     combat opponents
+game/        initialization, navigation, and win-state loop
+items/       inventory, drops, armor, and weapons
+locations/   safe and combat locations
+players/     player state and console interaction
+Main.java    entry point
 ```
 
-## Project Structure
-
-- **src/Main.java**: Entry point of the application.
-- **src/game/Game.java**: Manages the main game loop and initialization.
-- **src/players/Player.java**: Represents the player with attributes like username, character, and inventory.
-- **src/players/UserInteraction.java**: Handles user input and interactions.
-- **src/characters/**: Contains various character classes (e.g., Samurai, Knight, Archer).
-- **src/items/**: Defines item-related classes including weapons, armor, and drops.
-- **src/locations/**: Includes safe and combat location classes.
-- **src/enemies/**: Defines enemy types encountered in combat locations.
-
-## Classes Overview
-
-### Player and User Interaction
-
-- **Player**: Holds player's information such as username, chosen character, and inventory.
-- **UserInteraction**: Facilitates interaction with the player through console inputs and outputs.
-
-### Game Management
-
-- **Game**: Initializes the game, manages the game loop, and handles player actions based on menu choices.
-
-### Locations
-
-#### Safe Locations:
-
-- **Shop**: Allows players to buy items.
-- **BaseCamp**: Restores player's health.
-
-#### Combat Locations:
-
-- **Cave, Forest, River, Mine**: Different combat zones where players can fight enemies and collect loot.
-
-### Items
-
-- **Weapons**: Pistol, Sword, Rifle, etc.
-- **Armor**: Light, Medium, Heavy, etc.
-- **Drops**: Food, Water, Firewood.
-
-### Characters
-
-- **Playable Characters**: Samurai, Knight, Archer.
-- **Enemies**: Zombie, Vampire, Bear, Snake.
-
-## Gameplay
-
-- **Character Selection**: Choose your character from available options.
-- **Exploration**: Navigate through different locations using the menu.
-- **Combat**: Engage in battles with enemies in combat locations.
-- **Shopping**: Buy items from the shop to enhance your abilities.
-- **Winning Condition**: Clear all combat locations to win the game.
-
-## Notes
-
-This project is intended for educational purposes and may not include advanced features or optimizations. Contributions are welcome to improve the code quality and add new features.
-
-Enjoy your adventure!
+The game is intentionally local and in-memory. There is no save system, network service, hosted demo, release stream, or package publication, and none is implied by this learning archive.
